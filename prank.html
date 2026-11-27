@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحذير أمني</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(145deg, #b51212, #ef3830);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.panel {
+  width: 100%;
+  max-width: 430px;
+  background: #fff4d2;
+  border: 5px solid #ffca28;
+  border-radius: 22px;
+  padding: 28px 20px;
+  text-align: center;
+  box-shadow: 0 12px 35px #65000088;
+}
+
+.icon {
+  font-size: 65px;
+  margin-bottom: 12px;
+}
+
+h1 {
+  color: #a40000;
+  font-size: 30px;
+  margin: 8px 0 18px;
+}
+
+.warning {
+  background: #ffcf36;
+  color: #542900;
+  padding: 15px;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 19px;
+}
+
+.status {
+  color: #7b1717;
+  font-size: 17px;
+  line-height: 1.8;
+  margin: 20px 0;
+}
+
+.progress {
+  height: 13px;
+  background: #e4cba0;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.bar {
+  height: 100%;
+  width: 0;
+  background: #c51b1b;
+  transition: width 3s linear;
+}
+
+.notice {
+  margin-top: 22px;
+  padding: 12px;
+  background: #fff;
+  color: #333;
+  border-radius: 10px;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+<div class="panel">
+  <div class="icon">⚠️</div>
+
+  <h1>تحذير أمني!</h1>
+
+  <div class="warning">
+    تم رصد نشاط غير معتاد!
+  </div>
+
+  <div class="status" id="status">
+    جاري تشغيل محاكاة التنبيه الأمني...
+  </div>
+
+  <div class="progress">
+    <div class="bar" id="bar"></div>
+  </div>
+
+  <div class="notice" id="notice">
+    هذه محاكاة بصرية فقط، ولا يتم فحص الجهاز أو الوصول إلى بياناته.
+  </div>
+</div>
+
+<script>
+setTimeout(() => {
+  document.getElementById("bar").style.width = "100%";
+}, 100);
+
+setTimeout(() => {
+  document.getElementById("status").textContent =
+    "انتهت المحاكاة الأمنية بنجاح.";
+  document.getElementById("notice").textContent =
+    "لا يوجد اختراق فعلي. كان هذا تنبيهاً تمثيلياً فقط.";
+}, 3500);
+</script>
+</body>
+</html>
